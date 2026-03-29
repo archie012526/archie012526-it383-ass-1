@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Executive Dashboard</h1>
+
+<h2>Cost by Department</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Department</th>
+      <th>Total Asset Cost</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in cost_by_department %}
+      <tr>
+        <td>{{ row.name }}</td>
+        <td>${{ row.total_cost|floatformat:2 }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="2">No department cost data found.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}
